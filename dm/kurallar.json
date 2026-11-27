@@ -98,7 +98,7 @@
     {
       "video": "videos/011_magi2-seedance.mp4",
       "baslik": "MAGI-2 ve Seedance 2.5",
-      "icerik": "MAGI-2 (açık kaynak, Sand.ai): https://github.com/SandAI-org/MAGI-2-preview\nModel dosyaları: https://huggingface.co/sand-ai/MAGI-2-preview\nGüncel video modeli sıralaması: https://yeklab.com.tr/modeller/",
+      "icerik": "Rehber: 7 istemin tam metni, ayarlar, ücretsiz denenecek yerler: https://yeklab.com.tr/bilmeniz-gerekenler/magi-2-video-duzenleme/?ref=instagram\nPDF olarak: https://yeklab.com.tr/indir/magi-2-video-duzenleme.pdf\n\nMAGI-2'yi kullandığım yer (Higgsfield): https://higgsfield.ai/ai/video?model=magi_2\nÜcretsiz plan (Sand.ai'nin resmi ortağı VidMuse): https://vidmuse.ai/en/magi-2",
       "anahtar": [
         "yeklab"
       ]
