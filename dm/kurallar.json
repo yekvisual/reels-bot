@@ -102,6 +102,14 @@
       "anahtar": [
         "yeklab"
       ]
+    },
+    {
+      "video": "sirada/012_kamera-acilari.mp4",
+      "anahtar": [
+        "REHBER"
+      ],
+      "baslik": "30 kamera açısı rehberi",
+      "icerik": "30 açının rehberi: her biri ne anlatır, ne zaman kullanılır, telefonla nasıl çekilir ve yapay zekâya hazır istemi: https://yeklab.com.tr/bilmeniz-gerekenler/kamera-acilari/?ref=instagram\nPDF olarak: https://yeklab.com.tr/indir/kamera-acilari.pdf\n\nSabit açıları ChatGPT'de görsel olarak deneyebilirsiniz: https://chatgpt.com\nHareketli açılar için Google Flow: https://flow.google.com"
     }
   ]
 }
