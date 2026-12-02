@@ -1,0 +1,10 @@
+Video kredisi harcamadan 10 animasyon stili 🎞️
+
+3D harita, zaman çizelgesi, çubuk adam, izometrik oda, hareketli tipografi, karalama, dönen dünya, grafik, teknik şema, parçalarına ayrılan jet motoru…
+Hiçbir karesi video üretim modeliyle yapılmadı: hepsini Claude'a kodla yaptırdım, Remotion'da render ettim.
+• Her stil ayrı bir sahne; yazıyı, rengi, zamanlamayı tek satırda değiştiriyorsunuz.
+• Her render birebir aynı çıkıyor, kredi gitmiyor.
+
+10 promptun hepsi için yorumlara "STİL" yaz, DM'den göndereyim. Ayrıntısı yeklab.com.tr'de.
+
+#claude #remotion #yapayzeka #yeklab #animasyon #motiondesign

@@ -110,6 +110,14 @@
       ],
       "baslik": "30 kamera açısı rehberi",
       "icerik": "30 açının rehberi: her biri ne anlatır, ne zaman kullanılır, telefonla nasıl çekilir ve yapay zekâya hazır istemi: https://yeklab.com.tr/bilmeniz-gerekenler/kamera-acilari/?ref=instagram\nPDF olarak: https://yeklab.com.tr/indir/kamera-acilari.pdf\n\nSabit açıları ChatGPT'de görsel olarak deneyebilirsiniz: https://chatgpt.com\nHareketli açılar için Google Flow: https://flow.google.com"
+    },
+    {
+      "video": "sirada/013_animasyon-stilleri.mp4",
+      "anahtar": [
+        "stil"
+      ],
+      "baslik": "10 animasyon stili rehberi",
+      "icerik": "10 promptun hepsi, kurulum ve çalışma düzeni: https://yeklab.com.tr/bilmeniz-gerekenler/animasyon-stilleri/?ref=instagram\nPDF olarak: https://yeklab.com.tr/indir/10-animasyon-stili.pdf\n\nVideonun nasıl yapıldığı: https://yeklab.com.tr/gundem/2026/12/claude-10-animasyon-stili/?ref=instagram\nRemotion: https://www.remotion.dev"
     }
   ]
 }
