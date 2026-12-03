@@ -26,7 +26,7 @@ export interface HazirSoru { soru: string; tur: "son" | "metin"; cevap: string }
 
 export const VARSAYILAN_AYAR: Record<string, string> = {
   ilk_buton: "Merhaba! {baslik} için linkleri hemen göndereyim. @{kullanici} hesabını takip edip aşağıdaki butona basmanız yeterli.",
-  ilk_metin: "Merhaba, {baslik} için linkleri hemen göndereyim. @{kullanici} hesabını takip edip bu mesaja \"tamam\" yazmanız yeterli.",
+  ilk_metin: "Merhaba! {baslik} için linkleri hemen göndereyim. @{kullanici} hesabını takip edip bu mesaja \"Gönder\" yazmanız yeterli.",
   takip_iste: "{baslik} için linkleri hemen göndereyim. @{kullanici} hesabını takip edip butona basmanız yeterli.",
   takip_yok: "Takibinizi henüz göremiyorum. @{kullanici} hesabını takip ettikten sonra butona tekrar basın.",
   teslim: "{baslik} için linkler:\n\n{icerik}\n\nDenerseniz sonucu merak ediyorum.",
@@ -37,6 +37,8 @@ export const VARSAYILAN_AYAR: Record<string, string> = {
   hikaye_tesekkur: "Hikâyede andığınız için teşekkürler! 🙌",
   // Yoruma özel yanıtta buton belgelenmemiş; ilk denemede reddedilirse kendiliğinden 0 olur
   ozel_yanit_buton: "1",
+  // A/B testi: "1" iken yorumcuların yarısına butonsuz ilk_metin gider (bot.ts ozelYanit)
+  ab_test: "0",
   // Hazır sorular (ice breakers): JSON [{soru, tur: "son"|"metin", cevap}]
   hazir_sorular: "[]",
 };

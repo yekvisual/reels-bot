@@ -1,7 +1,7 @@
 // Yorum → özel yanıt → (takip kontrolü) → teslim akışı. Bir Bot, bir hesap içindir.
 
 import {
-  Env, Hesap, Kural, ayarYaz, birak, denemeSay, hazirSorular, kaydet, kisiKaydet, kisiSil, kisiTakip, kisiVar,
+  Env, Hesap, Kural, birak, denemeSay, hazirSorular, kaydet, kisiKaydet, kisiSil, kisiTakip, kisiVar,
   linkleriKisalt, ozet, sahiplen, say, teslimKaydet, trGun,
 } from "./db";
 import { anahtarlar, eslesir, eslesirKesin, norm } from "./eslesme";
@@ -175,18 +175,20 @@ export class Bot {
       return ok;
     }
     let ok = false;
-    if (this.ayar.ozel_yanit_buton === "1") {
+    // A/B testi (3 Aralık 2026): ab_test "1" iken kişiler kimliklerinin özetiyle kalıcı olarak ikiye bölünür
+    // (ozet("ab", kimlik) son hanesi tek → metin kolu). Analiz aynı özeti teslimler tablosundan yeniden hesaplar.
+    const metinKolu = this.ayar.ab_test === "1" && !!y.from?.id && parseInt((await ozet("ab", y.from.id)).slice(-1), 16) % 2 === 1;
+    if (this.ayar.ozel_yanit_buton === "1" && !metinKolu) {
       ok = await this.gonder(alici, butonlu(this.sablon("ilk_buton", kural), this.ayar.buton_link, `teslim:${kural.id}`),
         `özel yanıt, butonlu (${kural.baslik})`);
-      if (!ok && !this.deneme) {
-        // Buton reddedildiyse bir daha denenmez, metinli sürüme geçilir
-        await ayarYaz(this.env, "ozel_yanit_buton", "0");
-        this.ayar.ozel_yanit_buton = "0";
-      }
+      // Hata çoğu zaman kişiye özgü (sohbeti silmiş/arşivlemiş, kod 2534001); butonu herkes için kapatmak yanlış.
+      // 3 Aralık 2026'da tek bir böyle hata butonu kalıcı kapatmıştı. Artık yalnız bu kişiye metinli sürüm gider.
     }
-    if (!ok) ok = await this.gonder(alici, { text: this.sablon("ilk_metin", kural) }, `özel yanıt (${kural.baslik})`);
+    if (!ok) ok = await this.gonder(alici, { text: this.sablon("ilk_metin", kural) },
+      `özel yanıt${metinKolu ? ", A/B metin" : ""} (${kural.baslik})`);
     if (ok) {
       await say(this.env, kural.id, "ozel_yanit");
+      await say(this.env, kural.id, metinKolu ? "ab_metin" : "ab_buton");
       if (y.from?.id) await this.bekleyenEkle(y.from.id, kural.id);
     }
     return ok;
