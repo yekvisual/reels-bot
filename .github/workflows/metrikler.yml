@@ -9,6 +9,11 @@ on:
         description: "Kaç paylaşım"
         required: false
         default: "20"
+      detay:
+        description: "Reels için ayrıntılı metrikler (izlenme süresi, atlanma, takip, profil ziyareti)"
+        type: boolean
+        required: false
+        default: false
 
 permissions:
   contents: read
@@ -23,6 +28,7 @@ jobs:
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           ADET: ${{ inputs.adet || '20' }}
+          DETAY: ${{ inputs.detay && '1' || '0' }}
         run: |
           set -uo pipefail
           T="$(printf %s "$IG_ACCESS_TOKEN" | tr -d '[:space:]')"
@@ -46,5 +52,24 @@ jobs:
               fi
             done || true
           done
+          if [ "$DETAY" = "1" ]; then
+            echo "== Reels ayrıntı (metrik tek tek; desteklenmeyen 'yok' yazar)"
+            for id in $(jq -r '.data[]|select(.media_product_type=="REELS")|.id' media.json); do
+              satir="$id"
+              for m in ig_reels_avg_watch_time ig_reels_video_view_total_time reels_skip_rate follows profile_visits comments likes; do
+                v=$(curl -sS -G "$G/$id/insights" --data-urlencode "metric=$m" --data-urlencode "access_token=$T" \
+                  | jq -r '.data[0] | (.values[0].value // .total_value.value) // "yok"' 2>/dev/null)
+                satir="$satir $m=${v:-yok}"
+              done
+              echo "$satir"
+            done
+            echo "== Hesap: son 28 gün, takipçi / takipçi olmayan"
+            for m in views reach; do
+              curl -sS -G "$G/${U:-me}/insights" --data-urlencode "metric=$m" --data-urlencode "period=day" \
+                --data-urlencode "metric_type=total_value" --data-urlencode "breakdown=follow_type" \
+                --data-urlencode "since=$(date -d '-27 days' +%s)" --data-urlencode "until=$(date +%s)" \
+                --data-urlencode "access_token=$T" | jq -c '{m: .data[0].name, d: .data[0].total_value, e: .error.message}'
+            done
+          fi
           echo "== Hata örneği (varsa)"; echo "${r:-}" | jq -c '.error // empty'
           rm -f media.json
