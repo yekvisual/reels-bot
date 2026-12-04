@@ -145,7 +145,8 @@ export class Bot {
       for (const y of yorumlar) {
         if (y.from?.id === this.hesap.id || y.from?.username === this.hesap.kullanici) continue;
         if (Date.now() - zaman(y.timestamp) > YORUM_PENCERE) continue;
-        if (!eslesir(y.text ?? "", anahtarlar(kural.anahtar))) continue;
+        // Anahtar "*": kelime aranmaz, her yorum sayılır ("yorumlara herhangi bir emoji bırakın")
+        if (kural.anahtar.trim() !== "*" && !eslesir(y.text ?? "", anahtarlar(kural.anahtar))) continue;
         const oz = await ozet("y", y.id);
         if (!(await sahiplen(this.env, oz))) continue;
         await say(this.env, kural.id, "yorum");
