@@ -7,7 +7,8 @@
     "deploy": "wrangler deploy",
     "db:yerel": "wrangler d1 execute yeklab-dm --local --file=schema.sql",
     "db:uzak": "wrangler d1 execute yeklab-dm --remote --file=schema.sql",
-    "kontrol": "tsc --noEmit"
+    "kontrol": "tsc --noEmit",
+    "predeploy": "python3 deploy-kontrol.py"
   },
   "devDependencies": {
     "@cloudflare/workers-types": "^5.20261001.0",
