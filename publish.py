@@ -115,6 +115,10 @@ class InstagramAPI:
             "caption": caption,
             "share_to_feed": "true" if self.cfg.share_to_feed else "false",
         }
+        # Kapak karesi: videonun yanında <ad>.kapak dosyası varsa içindeki milisaniye (ör. 17000)
+        kapak = video.with_suffix(".kapak")
+        if kapak.exists() and kapak.read_text().strip().isdigit():
+            params["thumb_offset"] = kapak.read_text().strip()
         if self.cfg.upload_mode == "resumable":
             params["upload_type"] = "resumable"
         else:
