@@ -154,9 +154,10 @@ export async function linkleriKisalt(env: Env, kural: number, icerik: string): P
   for (const url of eslesmeler) ciftler.push([url, (await ozet("l", String(kural), url)).slice(0, 7)]);
   await env.DB.batch(ciftler.map(([url, kod]) =>
     env.DB.prepare("INSERT OR IGNORE INTO linkler (kod, kural, url) VALUES (?, ?, ?)").bind(kod, kural, url)));
-  let out = icerik;
-  for (const [url, kod] of ciftler) out = out.replaceAll(url, `${kok}/${kod}`);
-  return out;
+  // Tek geçişte, her eşleşmeyi kendi koduyla değiştir. Sırayla replaceAll, kısa adresi (ör. https://stil.yeklab.com.tr)
+  // onu içeren uzun adreslerin başında da değiştiriyordu: …/l/6e495bc/termal-kamera/ gibi açılmayan linkler (14.12).
+  const kodlar = new Map(ciftler);
+  return icerik.replace(URL_DESENI, (url) => `${kok}/${kodlar.get(url) ?? ""}`);
 }
 
 export async function linkBul(env: Env, kod: string): Promise<{ kural: number; url: string } | null> {

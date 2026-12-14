@@ -156,7 +156,7 @@ async function tokenYenile(env: Env) {
 // --- Link sayacı ------------------------------------------------------------------------
 const ONIZLEME_BOT = /facebookexternalhit|meta-external|facebot|whatsapp|twitterbot|telegrambot|bot\b|crawler|spider|preview|curl|wget/i;
 
-async function linkYonlendir(req: Request, env: Env, kod: string, ctx: ExecutionContext): Promise<Response> {
+async function linkYonlendir(req: Request, env: Env, kod: string, ctx: ExecutionContext, alt = ""): Promise<Response> {
   const kaynak = req.headers.get("Origin") ?? "";
   const cors: Record<string, string> = env.SITE_KOK && kaynak === env.SITE_KOK ? { "Access-Control-Allow-Origin": kaynak, Vary: "Origin" } : {};
   const jsonIstek = new URL(req.url).searchParams.has("json");
@@ -170,8 +170,9 @@ async function linkYonlendir(req: Request, env: Env, kod: string, ctx: Execution
       if (await sahiplen(env, await ozet("t", kod, trGun(Date.now()), ip))) await tiklamaSay(env, kod, link.kural);
     })());
   }
-  if (jsonIstek) return json({ url: link.url }, 200, { ...cors, "Cache-Control": "no-store" });
-  return new Response(null, { status: 302, headers: { Location: link.url, "Cache-Control": "no-store" } });
+  const hedef = alt ? link.url.replace(/\/$/, "") + alt : link.url;
+  if (jsonIstek) return json({ url: hedef }, 200, { ...cors, "Cache-Control": "no-store" });
+  return new Response(null, { status: 302, headers: { Location: hedef, "Cache-Control": "no-store" } });
 }
 
 // --- Dış API (publish.py) -------------------------------------------------------------
@@ -479,8 +480,9 @@ export default {
     if (url.pathname === "/webhook") return webhook(req, env, ctx);
     if (url.pathname === "/baglan") return baglan(req, env, url);
     if (url.pathname === "/oauth") return oauth(req, env, url);
-    const l = url.pathname.match(/^\/l\/([a-z0-9]{4,16})\/?$/);
-    if (l) return linkYonlendir(req, env, l[1], ctx);
+    // /l/<kod>/<alt-yol>: 14.12 öncesi bozuk kısaltılan linkler; alt yol hedefin sonuna eklenir
+    const l = url.pathname.match(/^\/l\/([a-z0-9]{4,16})(\/.*)?$/);
+    if (l) return linkYonlendir(req, env, l[1], ctx, l[2] && l[2] !== "/" ? l[2] : "");
     if (url.pathname === "/giris" && req.method === "POST") {
       const ip = await ozet("g", req.headers.get("CF-Connecting-IP") ?? "-");
       if (await girisKilitli(env, ip)) return Response.redirect(new URL("/?hata=2", url).toString(), 303);
