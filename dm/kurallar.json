@@ -146,6 +146,14 @@
       ],
       "baslik": "13 sinema ışığı rehberi",
       "icerik": "13 ışığın rehberi: her biri ne anlatır, ne zaman kullanılır, evde nasıl kurulur ve videoda kullandığımız 13 prompt: https://yeklab.com.tr/bilmeniz-gerekenler/sinema-isiklari/?ref=instagram\nPDF olarak: https://yeklab.com.tr/indir/13-sinema-isigi.pdf\n\nIşıkları verdiğimiz yer (Nano Banana Pro): https://www.magnific.com\nÜcretsiz deneme için Google Flow (Nano Banana 3, günde 20 görsel): https://flow.google.com"
+    },
+    {
+      "video": "sirada/015_opus-5-6.mp4",
+      "anahtar": [
+        "opus"
+      ],
+      "baslik": "Opus 5.6 analizi ve promptlar",
+      "icerik": "Detaylı analiz: 13 işte Opus 5.6 ve 5.5 yan yana, süreler, token sayıları ve kopyalanacak promptlar: https://yeklab.com.tr/bilmeniz-gerekenler/opus-5-6-karsilastirma/?ref=instagram\nPDF olarak: https://yeklab.com.tr/indir/opus-5-6-karsilastirma.pdf\n\nDenemek için Claude: https://claude.ai"
     }
   ]
 }
