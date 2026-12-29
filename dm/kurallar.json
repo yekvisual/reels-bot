@@ -154,6 +154,15 @@
       ],
       "baslik": "Opus 5.6 analizi ve promptlar",
       "icerik": "Detaylı analiz: 13 işte Opus 5.6 ve 5.5 yan yana, süreler, token sayıları ve kopyalanacak promptlar: https://yeklab.com.tr/bilmeniz-gerekenler/opus-5-6-karsilastirma/?ref=instagram\nPDF olarak: https://yeklab.com.tr/indir/opus-5-6-karsilastirma.pdf\n\nDenemek için Claude: https://claude.ai"
+    },
+    {
+      "video": "sirada/016_atkidan-goze.mp4",
+      "anahtar": [
+        "atkı",
+        "atki"
+      ],
+      "baslik": "Atkıdan göze rehberi",
+      "icerik": "Atkıdan göze, tek çekim: 5 adım, Blender previz isteği, Seedance 2.6 ayarları ve kopyalanacak promptlar: https://yeklab.com.tr/bilmeniz-gerekenler/atkidan-goze/?ref=instagram\nPDF olarak: https://yeklab.com.tr/indir/atkidan-goze.pdf\n\nSeedance 2.6'yı kullandığımız yer (Luma, ücretli): https://lumalabs.ai\nBlender (ücretsiz): https://www.blender.org"
     }
   ]
 }
